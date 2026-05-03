@@ -1,0 +1,48 @@
+# secrets
+.env
+.env.local
+*.pem
+*.key
+
+# deps
+node_modules/
+.pnpm-store/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# build
+dist/
+build/
+*.tsbuildinfo
+
+# editor / os
+.DS_Store
+.idea/
+.vscode/
+Thumbs.db
+
+# local data / caches the participant may create
+data/index/
+data/embeddings/
+*.sqlite
+*.db
+
+# ChromaDB vector database
+code/.chroma_db/
+
+# Submission and test files
+*.zip
+check_*.py
+create_submission.py
+
+# Documentation files - exclude all .md files except README.md
+*.md
+!README.md
+!code/README.md
+ARCHITECTURE.puml
+log.txt
