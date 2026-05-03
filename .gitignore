@@ -40,9 +40,8 @@ code/.chroma_db/
 check_*.py
 create_submission.py
 
-# Documentation files - exclude all .md files except README.md
+# Documentation files - exclude all .md files except main README.md
 *.md
 !README.md
-!code/README.md
 ARCHITECTURE.puml
 log.txt

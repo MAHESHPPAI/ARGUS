@@ -1,6 +1,6 @@
-# Argus
+# 🔍 ARGUS - AI Support Triage Agent
 
-> An intelligent, terminal-based support ticket triage system with RAG (Retrieval-Augmented Generation), risk-based escalation, and multi-domain routing for HackerRank, Claude, and Visa support documentation.
+> An intelligent, terminal-based support ticket triage system with RAG (Retrieval-Augmented Generation), risk-based escalation, and multi-domain routing.
 
 [![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -9,7 +9,7 @@
 
 ## 🌟 Overview
 
-This AI agent autonomously triages customer support tickets using a **local-first, privacy-focused architecture**. Unlike purely LLM-based solutions, it combines deterministic keyword routing with semantic search to ensure accurate, grounded responses while safely escalating high-risk tickets.
+ARGUS is an AI agent that autonomously triages customer support tickets using a **local-first, privacy-focused architecture**. Unlike purely LLM-based solutions, it combines deterministic keyword routing with semantic search to ensure accurate, grounded responses while safely escalating high-risk tickets.
 
 ### Key Features
 
@@ -31,11 +31,33 @@ code/
 ├── main.py         # CLI orchestrator and pipeline coordinator
 ├── config.py       # Central configuration (thresholds, paths, risk keywords)
 ├── loader.py       # CSV I/O with strict schema validation
-├── router.py       # Domain classifier (HackerRank/Claude/Visa)
+├── router.py       # Domain classifier for multi-domain routing
 ├── retriever.py    # Vector search with heading-aware chunking
 ├── triage.py       # Risk assessment and escalation logic
 └── generator.py    # Response generation (template or LLM-based)
 ```
+
+### Architecture Diagrams
+
+#### 1. Core Pipeline Flow
+![Core Pipeline Flow](docs/diagrams/core-pipeline-flow.png)
+
+*Shows the complete data flow from input CSV through all processing stages to output generation.*
+
+#### 2. LLM APIs & Fallback Chain
+![LLM APIs & Fallback Chain](docs/diagrams/llm-apis-fallback.png)
+
+*Illustrates the optional LLM integration with fallback mechanisms and validation pipeline.*
+
+#### 3. Storage & Vector Database
+![Storage & Vector DB](docs/diagrams/storage-vector-db.png)
+
+*Details the RAG engine, embedding model, ChromaDB integration, and chunking strategy.*
+
+#### 4. Full System Architecture
+![Full Architecture](docs/diagrams/full-architecture.png)
+
+*Complete system overview showing all components, data flows, and integration points.*
 
 ### Pipeline Flow
 
@@ -59,8 +81,8 @@ code/
 
 1. **Clone the repository**
 ```bash
-git clone https://github.com/yourusername/hackerrank-orchestrate-may26.git
-cd hackerrank-orchestrate-may26
+git clone https://github.com/yourusername/ARGUS.git
+cd ARGUS
 ```
 
 2. **Create virtual environment**
@@ -160,7 +182,7 @@ The system includes validation scripts to ensure quality:
 ## 📁 Project Structure
 
 ```
-hackerrank-orchestrate-may26/
+ARGUS/
 ├── code/                    # Main application code
 │   ├── main.py             # Entry point
 │   ├── config.py           # Configuration
@@ -172,9 +194,7 @@ hackerrank-orchestrate-may26/
 │   ├── requirements.txt    # Python dependencies
 │   └── .env.example        # API key template
 ├── data/                   # Documentation corpus
-│   ├── claude/            # Claude documentation
-│   ├── hackerrank/        # HackerRank documentation
-│   └── visa/              # Visa documentation
+│   └── [your documentation files]
 └── README.md              # This file
 ```
 
